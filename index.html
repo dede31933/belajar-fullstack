@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Cat API Explorer</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center p-4">
+
+  <h1 class="text-2xl font-bold mb-4">🐱 The Cat API Explorer</h1>
+
+  <!-- Search -->
+  <div class="flex gap-2 mb-4 w-full max-w-md">
+    <input id="searchInput" 
+           type="text" 
+           placeholder="Search by tag (e.g. cute, funny)" 
+           class="flex-1 px-3 py-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+    <button id="searchBtn" 
+            class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+      Search
+    </button>
+  </div>
+
+  <!-- Tags -->
+  <div id="tagsList" class="flex flex-wrap gap-2 mb-6 justify-center"></div>
+
+  <!-- Gallery -->
+  <div id="cats" 
+       class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 w-full max-w-6xl">
+  </div>
+
+  <!-- Load More -->
+  <button id="loadMoreBtn" 
+          class="mt-6 px-6 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+    Load More
+  </button>
+
+  <!-- capital -->
+  <div id="capital" class="hidden fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center">
+    <div class="bg-white p-6 rounded-lg shadow-lg max-w-md w-full relative">
+      <button id="closecapital" class="absolute top-2 right-2 text-gray-500">✖</button>
+      <img id="capitalImg" src="" class="w-full h-60 object-cover rounded mb-4" />
+      <p><strong>ID:</strong> <span id="capitalId"></span></p>
+      <p><strong>Tags:</strong> <span id="capitalTags"></span></p>
+      <p><strong>Mime:</strong> <span id="capitalMime"></span></p>
+      <p><strong>Created At:</strong> <span id="capitalDate"></span></p>
+      <a id="downloadBtn" href="#" download
+         class="block mt-4 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-center">
+        Download
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js">
+  </script>
+</body>
+</html>
